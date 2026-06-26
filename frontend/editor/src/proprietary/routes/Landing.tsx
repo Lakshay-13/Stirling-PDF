@@ -139,8 +139,8 @@ export default function Landing() {
             padding: "1.5rem",
             marginTop: "1rem",
             borderRadius: "0.75rem",
-            backgroundColor: "rgba(37, 99, 235, 0.08)",
-            border: "1px solid rgba(37, 99, 235, 0.2)",
+            backgroundColor: "rgba(124, 93, 255, 0.08)",
+            border: "1px solid rgba(124, 93, 255, 0.22)",
           }}
         >
           <p style={{ margin: "0 0 0.75rem 0", color: "var(--text-primary)" }}>

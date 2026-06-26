@@ -2,45 +2,45 @@
 
 :root {
   /* Auth page colors (light mode) */
-  --auth-bg-color-light-only: #f3f4f6;
+  --auth-bg-color-light-only: #121212;
   --auth-card-bg: #ffffff;
   --auth-card-bg-light-only: #ffffff;
-  --auth-label-text-light-only: #374151;
-  --auth-input-border-light-only: #d1d5db;
-  --auth-input-bg-light-only: #ffffff;
-  --auth-input-text-light-only: #111827;
-  --auth-border-focus-light-only: #3b82f6;
-  --auth-focus-ring-light-only: rgba(59, 130, 246, 0.1);
-  --auth-button-bg-light-only: #af3434;
+  --auth-label-text-light-only: #2b223f;
+  --auth-input-border-light-only: #ddd2ff;
+  --auth-input-bg-light-only: #faf8ff;
+  --auth-input-text-light-only: #171424;
+  --auth-border-focus-light-only: #7c5dff;
+  --auth-focus-ring-light-only: rgba(124, 93, 255, 0.18);
+  --auth-button-bg-light-only: #7c5dff;
   --auth-button-text-light-only: #ffffff;
-  --auth-magic-button-bg-light-only: #e5e7eb;
-  --auth-magic-button-text-light-only: #374151;
-  --auth-text-primary-light-only: #111827;
-  --auth-text-secondary-light-only: #6b7280;
-  --text-divider-rule-rgb-light: 229, 231, 235;
-  --text-divider-label-rgb-light: 156, 163, 175;
-  --tool-subcategory-rule-color-light: #e5e7eb;
-  --tool-subcategory-text-color-light: #9ca3af;
+  --auth-magic-button-bg-light-only: #edf6ee;
+  --auth-magic-button-text-light-only: #2c5d32;
+  --auth-text-primary-light-only: #171424;
+  --auth-text-secondary-light-only: #6b637f;
+  --text-divider-rule-rgb-light: 221, 210, 255;
+  --text-divider-label-rgb-light: 127, 122, 148;
+  --tool-subcategory-rule-color-light: #e2dcf0;
+  --tool-subcategory-text-color-light: #7f7a94;
 }
 
 [data-mantine-color-scheme="dark"] {
-  --auth-bg-color-light-only: var(--bg-muted);
-  --auth-card-bg: var(--bg-surface);
-  --auth-card-bg-light-only: var(--bg-surface);
+  --auth-bg-color-light-only: #121212;
+  --auth-card-bg: #181523;
+  --auth-card-bg-light-only: #181523;
   --auth-label-text-light-only: var(--text-secondary);
   --auth-input-border-light-only: var(--border-default);
-  --auth-input-bg-light-only: var(--bg-raised);
+  --auth-input-bg-light-only: #241f34;
   --auth-input-text-light-only: var(--text-primary);
-  --auth-border-focus-light-only: #3b82f6;
-  --auth-focus-ring-light-only: rgba(59, 130, 246, 0.2);
-  --auth-button-bg-light-only: #af3434;
+  --auth-border-focus-light-only: #8d68ff;
+  --auth-focus-ring-light-only: rgba(141, 104, 255, 0.22);
+  --auth-button-bg-light-only: #7c5dff;
   --auth-button-text-light-only: #ffffff;
-  --auth-magic-button-bg-light-only: var(--bg-raised);
-  --auth-magic-button-text-light-only: var(--text-primary);
+  --auth-magic-button-bg-light-only: #22422b;
+  --auth-magic-button-text-light-only: #eaf9ed;
   --auth-text-primary-light-only: var(--text-primary);
   --auth-text-secondary-light-only: var(--text-secondary);
-  --text-divider-rule-rgb-light: 58, 64, 71;
-  --text-divider-label-rgb-light: 107, 114, 128;
+  --text-divider-rule-rgb-light: 49, 42, 69;
+  --text-divider-label-rgb-light: 172, 165, 191;
   --tool-subcategory-rule-color-light: var(--border-default);
   --tool-subcategory-text-color-light: var(--text-secondary);
 }

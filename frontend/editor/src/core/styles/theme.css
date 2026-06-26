@@ -15,11 +15,11 @@
 
   /* File Manager active file colors */
   --file-active-bg: rgba(
-    59,
-    130,
-    246,
-    0.1
-  ); /* Transparent blue for active file background */
+    124,
+    93,
+    255,
+    0.12
+  ); /* Transparent brand purple for active file background */
   --file-active-badge-bg: rgba(
     34,
     197,
@@ -67,28 +67,28 @@
   --border: 229 231 235;
 
   /* Colors for Mantine integration */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  --color-primary-50: #f5f2ff;
+  --color-primary-100: #ece6ff;
+  --color-primary-200: #ddd2ff;
+  --color-primary-300: #cbb7ff;
+  --color-primary-400: #af90ff;
+  --color-primary-500: #8d68ff;
+  --color-primary-600: #7c5dff;
+  --color-primary-700: #6949f2;
+  --color-primary-800: #5639cc;
+  --color-primary-900: #452e9c;
 
   /* Success (green) */
-  --color-green-50: #f0fdf4;
-  --color-green-100: #dcfce7;
-  --color-green-200: #bbf7d0;
-  --color-green-300: #86efac;
-  --color-green-400: #4ade80;
-  --color-green-500: #22c55e;
-  --color-green-600: #16a34a;
-  --color-green-700: #15803d;
-  --color-green-800: #166534;
-  --color-green-900: #14532d;
+  --color-green-50: #edf9ee;
+  --color-green-100: #d6f1d9;
+  --color-green-200: #b1e3b8;
+  --color-green-300: #88d390;
+  --color-green-400: #62c36e;
+  --color-green-500: #4caf50;
+  --color-green-600: #3f9445;
+  --color-green-700: #33763a;
+  --color-green-800: #2c5d32;
+  --color-green-900: #244b2b;
 
   /* Warning (yellow) */
   --color-yellow-50: #fefce8;
@@ -169,24 +169,24 @@
 
   /* Light theme semantic colors */
   --bg-surface: #ffffff;
-  --bg-raised: #f9fafb;
-  --bg-muted: #f3f4f6;
-  --bg-background: #f9fafb;
+  --bg-raised: #fcfbff;
+  --bg-muted: #f5f2ff;
+  --bg-background: #f7f6fb;
   --bg-toolbar: #ffffff;
-  --bg-file-manager: #f5f6f8;
+  --bg-file-manager: #f8f7fc;
   --bg-file-list: #ffffff;
-  --btn-open-file: #0a8bff;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --btn-open-file: #7c5dff;
+  --text-primary: #171424;
+  --text-secondary: #5b5670;
+  --text-muted: #7f7a94;
   /* Always-dark text (for use on light backgrounds like alerts) - does not change in dark mode */
   --text-always-dark: #1f2937;
   --text-always-dark-muted: #6b7280;
-  --border-subtle: #e5e7eb;
-  --border-default: #e2e8f0;
-  --border-strong: #9ca3af;
-  --hover-bg: #f9fafb;
-  --active-bg: #f3f4f6;
+  --border-subtle: #ece8f4;
+  --border-default: #e2dcf0;
+  --border-strong: #c7bddf;
+  --hover-bg: #f5f1ff;
+  --active-bg: #ece6ff;
   --automation-entry-hover-bg: var(--color-gray-100);
 
   /* Icon colors for light mode */
@@ -194,25 +194,25 @@
   --icon-user-color: #ffffff;
   --icon-notifications-bg: #9ca3af;
   --icon-notifications-color: #ffffff;
-  --icon-tools-bg: #1e88e5;
+  --icon-tools-bg: #7c5dff;
   --icon-tools-color: #ffffff;
   --icon-read-bg: #4caf50;
   --icon-read-color: #ffffff;
-  --icon-sign-bg: #3ba99c;
+  --icon-sign-bg: #4caf50;
   --icon-sign-color: #ffffff;
-  --icon-automate-bg: #a576e3;
+  --icon-automate-bg: #9a7dff;
   --icon-automate-color: #ffffff;
-  --icon-files-bg: #d3e7f7;
-  --icon-files-color: #0a8bff;
-  --icon-activity-bg: #d3e7f7;
-  --icon-activity-color: #0a8bff;
+  --icon-files-bg: #ede6ff;
+  --icon-files-color: #6949f2;
+  --icon-activity-bg: #ede6ff;
+  --icon-activity-color: #6949f2;
   --icon-config-bg: #9ca3af;
   --icon-config-color: #ffffff;
 
   /* Colors for tooltips */
-  --tooltip-title-bg: #dbefff;
-  --tooltip-title-color: #31528e;
-  --tooltip-header-bg: #31528e;
+  --tooltip-title-bg: #ede6ff;
+  --tooltip-title-color: #5639cc;
+  --tooltip-header-bg: #5639cc;
   --tooltip-header-color: white;
   --tooltip-border: var(--border-default);
 
@@ -224,53 +224,53 @@
   --tools-text-and-icon-color: var(--text-primary);
 
   /* Tool picker sticky header variables (light mode) */
-  --tool-header-bg: #dbefff;
-  --tool-header-border: #bee2ff;
-  --tool-header-text: #1e88e5;
-  --tool-header-badge-bg: #c0ddff;
-  --tool-header-badge-text: #004e99;
+  --tool-header-bg: #f0ebff;
+  --tool-header-border: #ddd2ff;
+  --tool-header-text: #5e42cf;
+  --tool-header-badge-bg: #ddd2ff;
+  --tool-header-badge-text: #452e9c;
 
   /* Subcategory title styling (light mode) */
   --tool-subcategory-text-color: #9ca3af; /* lighter text */
   --tool-subcategory-rule-color: #e5e7eb; /* doubly lighter rule line */
-  --accent-interactive: #4a90e2;
-  --text-instruction: #4a90e2;
-  --text-brand: var(--color-gray-700);
-  --text-brand-accent: #dc2626;
+  --accent-interactive: #7c5dff;
+  --text-instruction: #6949f2;
+  --text-brand: #2b223f;
+  --text-brand-accent: #6949f2;
 
   /* PDF text selection colors */
-  --pdf-selection-bg: rgba(59, 130, 246, 0.2);
-  --pdf-selection-ring: rgba(59, 130, 246, 0.18);
+  --pdf-selection-bg: rgba(124, 93, 255, 0.18);
+  --pdf-selection-ring: rgba(124, 93, 255, 0.2);
 
   /* Placeholder text colors */
   --search-text-and-icon-color: #6b7382;
   --input-bg: #ffffff;
 
   /* Tool panel search bar background colors */
-  --tool-panel-search-bg: #eff1f4;
-  --tool-panel-search-border-bottom: #eff1f4;
+  --tool-panel-search-bg: #f5f2ff;
+  --tool-panel-search-border-bottom: #f5f2ff;
 
   /* container */
   --landing-paper-bg: var(--bg-surface);
-  --landing-inner-paper-bg: #eef8ff;
-  --landing-inner-paper-border: #cdeaff;
+  --landing-inner-paper-bg: #f5f2ff;
+  --landing-inner-paper-border: #ddd2ff;
   --landing-button-bg: var(--bg-surface);
-  --landing-button-color: var(--icon-tools-bg);
-  --landing-button-border: #e0f2f7;
+  --landing-button-color: #5639cc;
+  --landing-button-border: #ddd2ff;
   --landing-button-hover-bg: rgb(251, 251, 251);
 
   /* drop state */
-  --landing-drop-paper-bg: #e3f2fd;
-  --landing-drop-inner-paper-bg: #bbdefb;
-  --landing-drop-inner-paper-border: #90caf9;
+  --landing-drop-paper-bg: #f0ebff;
+  --landing-drop-inner-paper-bg: #ddd2ff;
+  --landing-drop-inner-paper-border: #cbb7ff;
 
   /* landing hero & stack */
-  --landing-hero-gradient: linear-gradient(135deg, #4c8bf5 0%, #3a7be8 100%);
+  --landing-hero-gradient: linear-gradient(135deg, #7c5dff 0%, #b498ff 100%);
   --landing-stack-w: 224px;
   --landing-stack-h: 176px;
   --landing-stack-glow-bg: radial-gradient(
     circle,
-    rgba(74, 144, 226, 0.18) 0%,
+    rgba(124, 93, 255, 0.18) 0%,
     transparent 70%
   );
 
@@ -295,12 +295,12 @@
   --landing-action-shadow-hover:
     0 6px 18px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
   --landing-action-primary-shadow-idle:
-    0 10px 26px rgba(58, 123, 232, 0), 0 4px 12px rgba(0, 0, 0, 0);
+    0 10px 26px rgba(124, 93, 255, 0), 0 4px 12px rgba(0, 0, 0, 0);
   --landing-action-primary-shadow-hover:
-    0 10px 26px rgba(58, 123, 232, 0.42), 0 4px 12px rgba(0, 0, 0, 0.1);
+    0 10px 26px rgba(124, 93, 255, 0.34), 0 4px 12px rgba(0, 0, 0, 0.1);
 
   /* selected file header colors */
-  --header-selected-bg: #1e88e5; /* light mode selected header matches dark */
+  --header-selected-bg: #7c5dff; /* light mode selected header matches dark */
   --header-selected-fg: #ffffff;
   --file-card-bg: #ffffff; /* file card background (light/dark paired) */
   --accordion-item-bg: #e8eaed; /* accordion item background - more distinguishable */
@@ -313,10 +313,10 @@
     drop-shadow(0 1.2rem 1rem rgba(0, 0, 0, 0.04));
 
   /* Light mode card hover and selection */
-  --header-hover-bg: #3b4b6e; /* same family as selected, a touch muted for hover */
-  --card-selected-border: #3fafff; /* slightly more blue than dark mode header */
-  --checkbox-border: #2f83bf;
-  --checkbox-checked-bg: #3fafff;
+  --header-hover-bg: #5f4ab8; /* same family as selected, a touch muted for hover */
+  --card-selected-border: #9a7dff;
+  --checkbox-border: #6949f2;
+  --checkbox-checked-bg: #8d68ff;
   --checkbox-tick: #ffffff;
 
   --information-text-bg: #eaeaea;
@@ -333,15 +333,15 @@
   --modal-nav-bg: #f5f6f8;
   --modal-nav-section-title: #6b7280;
   --modal-nav-item: #374151;
-  --modal-nav-item-active: #0a8bff;
-  --modal-nav-item-active-bg: rgba(10, 139, 255, 0.08);
+  --modal-nav-item-active: #7c5dff;
+  --modal-nav-item-active-bg: rgba(124, 93, 255, 0.1);
   --modal-content-bg: #ffffff;
   --modal-header-border: rgba(0, 0, 0, 0.06);
 
   /* API Keys section colors (light mode) */
   --api-keys-card-bg: #ffffff;
   --api-keys-card-border: #e0e0e0;
-  --api-keys-card-shadow: rgba(0, 0, 0, 0.06);
+  --api-keys-card-shadow: rgba(124, 93, 255, 0.08);
   --api-keys-input-bg: #f8f8f8;
   --api-keys-input-border: #e0e0e0;
   --api-keys-button-bg: #f5f5f5;
@@ -501,76 +501,76 @@
   --color-yellow-900: #fef9c3;
 
   /* Dark theme semantic colors */
-  --bg-surface: #2a2f36;
-  --bg-raised: #1f2329;
-  --bg-muted: #1f2329;
-  --bg-background: #2a2f36;
-  --bg-toolbar: #1f2329;
-  --bg-file-manager: #1f2329;
-  --bg-file-list: #2a2f36;
-  --btn-open-file: #0a8bff;
-  --text-primary: #f9fafb;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
+  --bg-surface: #1a1726;
+  --bg-raised: #12101b;
+  --bg-muted: #0f0d17;
+  --bg-background: #14111f;
+  --bg-toolbar: #12101b;
+  --bg-file-manager: #12101b;
+  --bg-file-list: #1a1726;
+  --btn-open-file: #7c5dff;
+  --text-primary: #f7f4ff;
+  --text-secondary: #ddd8ea;
+  --text-muted: #aca5bf;
   /* Always-dark text (for use on light backgrounds like alerts) - does not change in dark mode */
   --text-always-dark: #1f2937;
   --text-always-dark-muted: #6b7280;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-default: #3a4047;
-  --border-strong: #4b5563;
-  --hover-bg: #374151;
-  --active-bg: #4b5563;
+  --border-default: #312a45;
+  --border-strong: #443a62;
+  --hover-bg: #231d33;
+  --active-bg: #2d2442;
   --automation-entry-hover-bg: var(--color-gray-200);
 
   /* Icon colors for dark mode */
-  --icon-user-bg: #2a2f36;
-  --icon-user-color: #6e7581;
-  --icon-notifications-bg: #2a2f36;
-  --icon-notifications-color: #6e7581;
-  --icon-tools-bg: #4b525a;
-  --icon-tools-color: #eaeaea;
-  --icon-read-bg: #4b525a;
-  --icon-read-color: #eaeaea;
-  --icon-sign-bg: #4b525a;
-  --icon-sign-color: #eaeaea;
-  --icon-automate-bg: #4b525a;
-  --icon-automate-color: #eaeaea;
-  --icon-files-bg: #4b525a;
-  --icon-files-color: #eaeaea;
-  --icon-activity-bg: #4b525a;
-  --icon-activity-color: #eaeaea;
-  --icon-config-bg: #4b525a;
-  --icon-config-color: #eaeaea;
+  --icon-user-bg: #241f34;
+  --icon-user-color: #c8b1ff;
+  --icon-notifications-bg: #241f34;
+  --icon-notifications-color: #c8b1ff;
+  --icon-tools-bg: #3a2e5d;
+  --icon-tools-color: #f4efff;
+  --icon-read-bg: #22422b;
+  --icon-read-color: #f1fff2;
+  --icon-sign-bg: #22422b;
+  --icon-sign-color: #f1fff2;
+  --icon-automate-bg: #3a2e5d;
+  --icon-automate-color: #f4efff;
+  --icon-files-bg: #302748;
+  --icon-files-color: #e0d5ff;
+  --icon-activity-bg: #302748;
+  --icon-activity-color: #e0d5ff;
+  --icon-config-bg: #302748;
+  --icon-config-color: #e0d5ff;
 
   /* Inactive icon colors for dark mode */
-  --icon-inactive-bg: #2a2f36;
-  --icon-inactive-color: #6e7581;
+  --icon-inactive-bg: #241f34;
+  --icon-inactive-color: #938ca7;
 
   /* Dark mode tooltip colors */
-  --tooltip-title-bg: #4b525a;
+  --tooltip-title-bg: #3a2e5d;
   --tooltip-title-color: #fff;
   --tooltip-header-bg: var(--bg-raised);
   --tooltip-header-color: var(--text-primary);
   --tooltip-border: var(--border-default);
 
-  --accent-interactive: #ffffff;
-  --text-instruction: #ffffff;
-  --text-brand: var(--color-gray-800);
-  --text-brand-accent: #ef4444;
+  --accent-interactive: #c8b1ff;
+  --text-instruction: #e0d5ff;
+  --text-brand: #f0ebff;
+  --text-brand-accent: #c8b1ff;
 
   /* Compare badge text colors (dark mode): lighter for readability */
   --spdf-compare-removed-badge-fg: var(--color-red-500);
   --spdf-compare-added-badge-fg: var(--color-green-500);
 
   /* container */
-  --landing-paper-bg: #171a1f;
+  --landing-paper-bg: #100d19;
   --landing-inner-paper-bg: var(--bg-raised);
-  --landing-inner-paper-border: #2d3237;
+  --landing-inner-paper-border: #312a45;
 
   /* landing dark overrides */
   --landing-stack-glow-bg: radial-gradient(
     circle,
-    rgba(30, 136, 229, 0.22) 0%,
+    rgba(124, 93, 255, 0.22) 0%,
     transparent 70%
   );
   --landing-doc-shadow-back-idle:
@@ -587,11 +587,11 @@
   --landing-button-hover-bg: var(--bg-raised);
 
   /* selected file header colors for dark */
-  --header-selected-bg: #1e88e5;
+  --header-selected-bg: #7c5dff;
   --header-selected-fg: #ffffff;
   /* file card background (dark) */
-  --file-card-bg: #1f2329;
-  --accordion-item-bg: #373d45; /* accordion item background - more distinguishable */
+  --file-card-bg: #14111f;
+  --accordion-item-bg: #2a2340; /* accordion item background - more distinguishable */
 
   /* shadows */
   --drop-shadow-color: rgba(255, 255, 255, 0.08);
@@ -610,30 +610,30 @@
   --tools-text-and-icon-color: var(--text-primary);
 
   /* Tool picker sticky header variables (dark mode) */
-  --tool-header-bg: #2a2f36;
-  --tool-header-border: #3a4047;
-  --tool-header-text: #d0d6dc;
-  --tool-header-badge-bg: #4b525a;
+  --tool-header-bg: #201a2f;
+  --tool-header-border: #322a47;
+  --tool-header-text: #e2dbff;
+  --tool-header-badge-bg: #453972;
   --tool-header-badge-text: #ffffff;
 
   /* Subcategory title styling (dark mode) */
   --tool-subcategory-text-color: #9ca3af; /* lighter text in dark mode as well */
-  --tool-subcategory-rule-color: #3a4047; /* doubly lighter (relative) line in dark */
+  --tool-subcategory-rule-color: #322a47; /* doubly lighter (relative) line in dark */
 
   /* PDF text selection colors (dark mode) */
-  --pdf-selection-bg: rgba(96, 165, 250, 0.25);
-  --pdf-selection-ring: rgba(96, 165, 250, 0.28);
+  --pdf-selection-bg: rgba(200, 177, 255, 0.22);
+  --pdf-selection-ring: rgba(200, 177, 255, 0.26);
 
   /* Placeholder text colors (dark mode) */
-  --search-text-and-icon-color: #ffffff !important;
-  --input-bg: #4b525a;
+  --search-text-and-icon-color: #f7f4ff !important;
+  --input-bg: #241f34;
 
   /* Tool panel search bar background colors (dark mode) */
-  --tool-panel-search-bg: #1f2329;
-  --tool-panel-search-border-bottom: #4b525a;
+  --tool-panel-search-bg: #12101b;
+  --tool-panel-search-border-bottom: #302748;
 
-  --information-text-bg: #292e34;
-  --information-text-color: #ececec;
+  --information-text-bg: #201a2f;
+  --information-text-color: #f7f4ff;
 
   /* Bulk selection panel specific colors (dark mode) */
   --bulk-panel-bg: var(--bg-raised); /* dark background for parent container */
@@ -642,16 +642,16 @@
     --border-default
   ); /* default border for cards and buttons */
   --bulk-card-hover-border: var(--border-strong); /* stronger border on hover */
-  --unsupported-bar-bg: #1f2329;
-  --unsupported-bar-border: #4b525a;
+  --unsupported-bar-bg: #12101b;
+  --unsupported-bar-border: #302748;
 
   /* Config Modal colors (dark mode) */
-  --modal-nav-bg: #1f2329;
-  --modal-nav-section-title: #9ca3af;
-  --modal-nav-item: #d0d6dc;
-  --modal-nav-item-active: #0a8bff;
-  --modal-nav-item-active-bg: rgba(10, 139, 255, 0.15);
-  --modal-content-bg: #2a2f36;
+  --modal-nav-bg: #12101b;
+  --modal-nav-section-title: #aca5bf;
+  --modal-nav-item: #ddd8ea;
+  --modal-nav-item-active: #c8b1ff;
+  --modal-nav-item-active-bg: rgba(124, 93, 255, 0.18);
+  --modal-content-bg: #1a1726;
   --modal-header-border: rgba(255, 255, 255, 0.08);
 
   /* Onboarding (dark mode) */
@@ -665,13 +665,13 @@
   --onboarding-step-active: #e5e7eb;
   --onboarding-step-inactive: #4b5563;
   /* API Keys section colors (dark mode) */
-  --api-keys-card-bg: #2a2f36;
-  --api-keys-card-border: #3a4047;
+  --api-keys-card-bg: #1a1726;
+  --api-keys-card-border: #312a45;
   --api-keys-card-shadow: none;
-  --api-keys-input-bg: #1f2329;
-  --api-keys-input-border: #3a4047;
-  --api-keys-button-bg: #3a4047;
-  --api-keys-button-color: #d0d6dc;
+  --api-keys-input-bg: #12101b;
+  --api-keys-input-border: #312a45;
+  --api-keys-button-bg: #302748;
+  --api-keys-button-color: #ddd8ea;
 
   /* Code token colors (dark mode - Cursor-like) */
   --code-kw-color: #c792ea; /* purple */
@@ -731,12 +731,12 @@
 
 /* Plan section button colors */
 .plan-button:not(:disabled):not([data-disabled]) {
-  background-color: #0a8bff !important;
+  background-color: #7c5dff !important;
 }
 
 [data-mantine-color-scheme="dark"]
   .plan-button:not(:disabled):not([data-disabled]) {
-  background-color: #1c598e !important;
+  background-color: #5639cc !important;
 }
 
 /* Lighter grey for disabled plan buttons */
@@ -796,12 +796,12 @@
 }
 /* ── PDF Link Overlay (viewer) ── */
 :root {
-  --link-hover-bg: rgba(10, 139, 255, 0.1);
-  --link-hover-border: rgba(10, 139, 255, 0.32);
+  --link-hover-bg: rgba(124, 93, 255, 0.1);
+  --link-hover-border: rgba(124, 93, 255, 0.32);
   --link-hover-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 1px 4px rgba(10, 139, 255, 0.12);
-  --link-focus-ring: rgba(10, 139, 255, 0.25);
+    0 1px 4px rgba(124, 93, 255, 0.12);
+  --link-focus-ring: rgba(124, 93, 255, 0.25);
   --link-toolbar-bg: rgba(15, 23, 42, 0.88);
   --link-toolbar-border: rgba(255, 255, 255, 0.1);
   --link-toolbar-shadow:
@@ -810,12 +810,12 @@
 }
 
 [data-mantine-color-scheme="dark"] {
-  --link-hover-bg: rgba(59, 170, 255, 0.14);
-  --link-hover-border: rgba(59, 170, 255, 0.38);
+  --link-hover-bg: rgba(200, 177, 255, 0.14);
+  --link-hover-border: rgba(200, 177, 255, 0.38);
   --link-hover-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 1px 4px rgba(10, 139, 255, 0.18);
-  --link-focus-ring: rgba(59, 170, 255, 0.3);
+    0 1px 4px rgba(124, 93, 255, 0.18);
+  --link-focus-ring: rgba(200, 177, 255, 0.3);
   --link-toolbar-bg: rgba(15, 23, 42, 0.92);
   --link-toolbar-border: rgba(255, 255, 255, 0.08);
   --link-toolbar-shadow:

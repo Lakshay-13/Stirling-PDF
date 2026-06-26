@@ -1,3 +1,9 @@
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+
 html,
 body {
   margin: 0;
@@ -9,10 +15,28 @@ body {
 
 body {
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    "Manrope",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(circle at top, rgba(124, 93, 255, 0.08), transparent 35%),
+    var(--bg-background);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Sora", "Manrope", sans-serif;
 }
 
 img {
@@ -40,7 +64,7 @@ code {
 
 /* CSS Variables */
 :root {
-  --footer-height: 2rem;
+  --footer-height: 2.75rem;
 }
 
 /* Footer link styling - make buttons and links look identical */
@@ -57,19 +81,19 @@ code {
 }
 
 .footer-link:hover {
-  color: var(--mantine-color-blue-8);
+  color: var(--color-primary-700);
   text-decoration: underline;
 }
 
 .stirling-link {
-  color: var(--mantine-color-blue-6);
+  color: var(--color-primary-600);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .stirling-link:hover {
-  color: var(--mantine-color-blue-8);
+  color: var(--color-primary-800);
   text-decoration: underline;
 }
 
@@ -79,5 +103,5 @@ code {
 }
 
 .viewer-file-tab[data-active] {
-  background-color: rgba(147, 197, 253, 0.5);
+  background-color: rgba(124, 93, 255, 0.2);
 }

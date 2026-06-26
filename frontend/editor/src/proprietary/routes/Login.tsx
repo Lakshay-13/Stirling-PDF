@@ -23,6 +23,7 @@ import SpringLoginForm from "@shared/auth/ui/SpringLoginForm";
 import { useSpringLogin } from "@shared/auth/ui/useSpringLogin";
 import LoggedInState from "@app/routes/login/LoggedInState";
 import loginHeader from "@shared/assets/login/LoginLightModeHeader.svg";
+import { DEFAULT_APP_NAME, formatPageTitle } from "@app/constants/branding";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -372,12 +373,12 @@ export default function Login() {
 
   // Set document meta
   useDocumentMeta({
-    title: `${t("login.title", "Sign in")} - Stirling PDF`,
+    title: formatPageTitle(t("login.title", "Sign in")),
     description: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
     ),
-    ogTitle: `${t("login.title", "Sign in")} - Stirling PDF`,
+    ogTitle: formatPageTitle(t("login.title", "Sign in")),
     ogDescription: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
@@ -410,12 +411,12 @@ export default function Login() {
         <div className="auth-logo-block">
           <img
             src={loginHeader}
-            alt="Stirling PDF"
+            alt={DEFAULT_APP_NAME}
             className="auth-logo-header auth-logo-header--light"
           />
           <img
             src={withBasePath("/modern-logo/LoginDarkModeHeader.svg")}
-            alt="Stirling PDF"
+            alt={DEFAULT_APP_NAME}
             className="auth-logo-header auth-logo-header--dark"
           />
         </div>
@@ -425,8 +426,8 @@ export default function Login() {
             padding: "1.5rem",
             marginTop: "1rem",
             borderRadius: "0.75rem",
-            backgroundColor: "rgba(37, 99, 235, 0.08)",
-            border: "1px solid rgba(37, 99, 235, 0.2)",
+            backgroundColor: "rgba(124, 93, 255, 0.08)",
+            border: "1px solid rgba(124, 93, 255, 0.22)",
           }}
         >
           <p style={{ margin: "0 0 0.75rem 0", color: "var(--text-primary)" }}>

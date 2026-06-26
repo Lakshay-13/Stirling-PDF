@@ -61,6 +61,12 @@ const gray: MantineColorsTuple = [
 export const mantineTheme = createTheme({
   // Primary color
   primaryColor: "primary",
+  fontFamily:
+    '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  headings: {
+    fontFamily: '"Sora", "Manrope", -apple-system, sans-serif',
+    fontWeight: "700",
+  },
 
   // Color palette
   colors: {
@@ -101,7 +107,7 @@ export const mantineTheme = createTheme({
   other: {
     crop: {
       overlayBorder: "var(--color-primary-500)",
-      overlayBackground: "rgba(59, 130, 246, 0.1)", // Blue with 10% opacity
+      overlayBackground: "rgba(124, 93, 255, 0.12)",
       handleColor: "var(--color-primary-500)",
       handleBorder: "var(--bg-surface)",
     },
@@ -114,6 +120,8 @@ export const mantineTheme = createTheme({
         root: {
           fontWeight: "var(--font-weight-medium)",
           transition: "all 0.2s ease",
+          borderRadius: "0.875rem",
+          boxShadow: "var(--shadow-sm)",
         },
       },
       variants: {
@@ -137,6 +145,7 @@ export const mantineTheme = createTheme({
         root: {
           backgroundColor: "var(--bg-surface)",
           border: "1px solid var(--border-subtle)",
+          boxShadow: "var(--shadow-sm)",
         },
       },
     },
@@ -147,6 +156,7 @@ export const mantineTheme = createTheme({
           backgroundColor: "var(--bg-surface)",
           border: "1px solid var(--border-subtle)",
           boxShadow: "var(--shadow-sm)",
+          borderRadius: "1rem",
         },
       },
     },

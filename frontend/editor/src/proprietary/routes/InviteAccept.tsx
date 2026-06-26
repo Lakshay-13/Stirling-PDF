@@ -18,6 +18,7 @@ import LoginHeader from "@app/routes/login/LoginHeader";
 import ErrorMessage from "@shared/auth/ui/ErrorMessage";
 import { BASE_PATH } from "@app/constants/app";
 import apiClient from "@app/services/apiClient";
+import { formatPageTitle } from "@app/constants/branding";
 
 interface InviteData {
   email: string | null;
@@ -43,12 +44,12 @@ export default function InviteAccept() {
 
   // Set document meta
   useDocumentMeta({
-    title: `${t("invite.welcome", "Welcome to Stirling PDF")} - Stirling PDF`,
+    title: formatPageTitle(t("invite.welcome", "Welcome to Stirling PDF")),
     description: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
     ),
-    ogTitle: `${t("invite.welcome", "Welcome to Stirling PDF")} - Stirling PDF`,
+    ogTitle: formatPageTitle(t("invite.welcome", "Welcome to Stirling PDF")),
     ogDescription: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
@@ -190,8 +191,8 @@ export default function InviteAccept() {
           withBorder
           p="md"
           mb="lg"
-          bg="blue.0"
-          style={{ borderColor: "var(--mantine-color-blue-3)" }}
+          bg="rgba(124, 93, 255, 0.08)"
+          style={{ borderColor: "rgba(124, 93, 255, 0.22)" }}
         >
           <Stack gap="xs" align="center">
             <Text

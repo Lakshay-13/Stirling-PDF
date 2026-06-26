@@ -17,6 +17,7 @@ import {
 } from "@app/routes/signup/SignupFormValidation";
 import { useAuthService } from "@app/routes/signup/AuthService";
 import loginHeader from "@shared/assets/login/LoginLightModeHeader.svg";
+import { DEFAULT_APP_NAME, formatPageTitle } from "@app/constants/branding";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -41,12 +42,12 @@ export default function Signup() {
 
   // Set document meta
   useDocumentMeta({
-    title: `${t("signup.title", "Create an account")} - Stirling PDF`,
+    title: formatPageTitle(t("signup.title", "Create an account")),
     description: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
     ),
-    ogTitle: `${t("signup.title", "Create an account")} - Stirling PDF`,
+    ogTitle: formatPageTitle(t("signup.title", "Create an account")),
     ogDescription: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
@@ -95,12 +96,12 @@ export default function Signup() {
       <div className="auth-logo-block">
         <img
           src={loginHeader}
-          alt="Stirling PDF"
+          alt={DEFAULT_APP_NAME}
           className="auth-logo-header auth-logo-header--light"
         />
         <img
           src={withBasePath("/modern-logo/LoginDarkModeHeader.svg")}
-          alt="Stirling PDF"
+          alt={DEFAULT_APP_NAME}
           className="auth-logo-header auth-logo-header--dark"
         />
       </div>

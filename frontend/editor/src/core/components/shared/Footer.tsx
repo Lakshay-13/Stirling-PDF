@@ -2,6 +2,7 @@ import { Flex } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { useCookieConsent } from "@app/hooks/useCookieConsent";
 import { useFooterInfo } from "@app/hooks/useFooterInfo";
+import { BRAND_PRODUCT_LINE, DEFAULT_APP_NAME } from "@app/constants/branding";
 
 interface FooterProps {
   privacyPolicy?: string;
@@ -52,12 +53,13 @@ export default function Footer({
   return (
     <div
       style={{
-        height: "var(--footer-height)",
-        backgroundColor: "var(--mantine-color-gray-1)",
-        borderTop: "1px solid var(--mantine-color-gray-2)",
+        minHeight: "var(--footer-height)",
+        backgroundColor: "var(--bg-surface)",
+        borderTop: "1px solid var(--border-subtle)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
+        padding: "0.375rem 0.75rem",
       }}
     >
       <Flex
@@ -67,8 +69,19 @@ export default function Footer({
         direction="row"
         style={{
           fontSize: "0.75rem",
+          flexWrap: "wrap",
+          rowGap: "0.2rem",
         }}
       >
+        <span
+          style={{
+            color: "var(--text-brand-accent)",
+            fontWeight: 600,
+          }}
+          title={DEFAULT_APP_NAME}
+        >
+          {BRAND_PRODUCT_LINE}
+        </span>
         <a
           className="footer-link px-3"
           target="_blank"

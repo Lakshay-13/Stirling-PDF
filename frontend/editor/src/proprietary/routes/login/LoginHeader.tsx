@@ -1,4 +1,6 @@
+import { LogoIcon } from "@app/components/shared/LogoIcon";
 import { Wordmark } from "@app/components/shared/Wordmark";
+import { DEFAULT_APP_NAME } from "@app/constants/branding";
 
 interface LoginHeaderProps {
   title: string;
@@ -16,7 +18,8 @@ export default function LoginHeader({
       className={`login-header${centerOnly ? " login-header-centered" : ""}`}
     >
       <div className="login-header-logos">
-        <Wordmark alt="Stirling PDF" className="login-logo-text" />
+        <LogoIcon alt={DEFAULT_APP_NAME} className="login-logo-icon" />
+        <Wordmark alt={DEFAULT_APP_NAME} className="login-logo-text" />
       </div>
       {title && <h1 className="login-title">{title}</h1>}
       {subtitle && <p className="login-subtitle">{subtitle}</p>}
