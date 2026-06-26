@@ -52,7 +52,20 @@ public class AppConfig {
      */
     public String getBackendUrl() {
         String backendUrl = applicationProperties.getSystem().getBackendUrl();
-        return (backendUrl != null && !backendUrl.isBlank()) ? backendUrl : "http://localhost";
+        if (backendUrl != null && !backendUrl.isBlank()) {
+            return backendUrl;
+        }
+
+        String railwayPublicDomain = env.getProperty("RAILWAY_PUBLIC_DOMAIN");
+        if (railwayPublicDomain != null && !railwayPublicDomain.isBlank()) {
+            if (railwayPublicDomain.startsWith("http://")
+                    || railwayPublicDomain.startsWith("https://")) {
+                return railwayPublicDomain;
+            }
+            return "https://" + railwayPublicDomain;
+        }
+
+        return "http://localhost";
     }
 
     @Value("${v2}")

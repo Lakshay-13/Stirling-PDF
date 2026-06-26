@@ -1,0 +1,23 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "docker/embedded/Dockerfile"
+watchPatterns = [
+  "app/**",
+  "frontend/**",
+  "scripts/**",
+  "docker/embedded/**",
+  "gradle/**",
+  ".taskfiles/**",
+  "build.gradle",
+  "settings.gradle",
+  "gradlew",
+  "Taskfile.yml",
+  "railway.toml",
+  ".env.example",
+]
+
+[deploy]
+healthcheckPath = "/api/v1/info/status"
+healthcheckTimeout = 600
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10

@@ -77,6 +77,12 @@ log_warn() {
   echo "[init][warn] $*" >&2
 }
 
+# Railway injects PORT, while Spring Boot consumes SERVER_PORT.
+if [ -n "${PORT:-}" ] && [ -z "${SERVER_PORT:-}" ]; then
+  export SERVER_PORT="$PORT"
+  log_warn "SERVER_PORT not set; defaulting to PORT=$PORT"
+fi
+
 # Ensure system tessdata directory exists
 mkdir -p "$TESSDATA_SYSTEM" 2>/dev/null || true
 

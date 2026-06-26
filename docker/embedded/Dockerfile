@@ -83,6 +83,14 @@ COPY app/core/src/main/resources/static/fonts/*.ttf /usr/share/fonts/truetype/
 
 # Permissions and configuration
 RUN set -eux; \
+    apt-get update; \
+    RAR_CANDIDATE="$(apt-cache policy rar | awk '/Candidate:/ {print $2}')"; \
+    if [ -n "$RAR_CANDIDATE" ] && [ "$RAR_CANDIDATE" != "(none)" ]; then \
+      apt-get install -y --no-install-recommends rar; \
+    else \
+      echo "RAR package unavailable for $(dpkg --print-architecture); continuing without it"; \
+    fi; \
+    rm -rf /var/lib/apt/lists/*; \
     chmod +x /scripts/*; \
     ln -s /logs /app/logs; \
     ln -s /configs /app/configs; \
@@ -134,7 +142,7 @@ EXPOSE 8080/tcp
 STOPSIGNAL SIGTERM
 
 HEALTHCHECK --interval=30s --timeout=15s --start-period=120s --retries=5 \
-  CMD curl -fs --max-time 10 http://localhost:8080${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status || exit 1
+  CMD curl -fs --max-time 10 http://localhost:${PORT:-${SERVER_PORT:-8080}}${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status || exit 1
 
 ENTRYPOINT ["tini", "--", "/scripts/init.sh"]
 CMD []

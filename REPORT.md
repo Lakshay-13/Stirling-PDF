@@ -46,6 +46,12 @@
   - mobile upload page
   - manifests/webmanifest
 - Preserved layout and route structure. No PDF workflow logic was redesigned.
+- Added Railway deployment support using the embedded production Docker image via `railway.toml`.
+- Bridged Railway's injected `PORT` env var to Spring Boot's `SERVER_PORT` inside container startup.
+- Updated container healthchecks to follow `PORT`/`SERVER_PORT` instead of assuming port `8080`.
+- Extended the production Docker runtime so it installs `rar` when the package is available on the target architecture and otherwise continues safely.
+- Added a root `.env.example` with production-oriented variables for Railway/custom-domain setup.
+- Added a Railway-aware backend URL fallback so server-generated URLs use `RAILWAY_PUBLIC_DOMAIN` when `system.backendUrl` is not explicitly configured.
 
 ## Files modified
 
@@ -105,6 +111,16 @@
 - Frontend package changes:
   - `frontend/package.json`
   - `frontend/package-lock.json`
+- Deployment/runtime:
+  - `.gitignore`
+  - `.env.example`
+  - `railway.toml`
+  - `scripts/init.sh`
+  - `docker/embedded/Dockerfile`
+  - `docker/embedded/Dockerfile.fat`
+  - `docker/backend/Dockerfile`
+  - `app/common/src/main/java/stirling/software/common/configuration/AppConfig.java`
+  - `app/common/src/test/java/stirling/software/common/configuration/AppConfigTest.java`
 
 ## Verification completed
 
@@ -120,17 +136,31 @@
 - Live browser verification completed on:
   - login page
   - signed-in home shell
+- `./gradlew :common:test --tests stirling.software.common.configuration.AppConfigTest` passed.
+- Production Docker image build passed:
+  - `docker build --progress=plain -t stirling-pdf-railway-test -f docker/embedded/Dockerfile .`
+- Production container boot passed with Railway-style port injection:
+  - container started with `PORT=8090`
+  - health endpoint returned `{"version":"2.13.2","status":"UP"}`
+  - app startup log confirmed `Stirling-PDF running on port: 8090`
 
-## Notes from the validated local environment
+## Notes from the validated environments
 
-- The branding changes did not break the React/Vite frontend or the Spring Boot backend startup.
-- This local environment is still missing some optional external backend tools, so Stirling disabled the related features at runtime:
+- The branding changes did not break the React/Vite frontend, the Spring Boot backend startup, or the production Docker image build.
+- The bare-metal local dev environment is still missing some optional external backend tools, so Stirling disabled the related features at runtime there:
   - `weasyprint`
   - `unoconvert`
   - `ebook-convert`
   - `rar`
   - Python OpenCV support
 - Those missing tools are environment/dependency issues, not caused by the UI customization.
+- The Railway-target production container now bundles and verified startup with:
+  - `weasyprint`
+  - `unoconvert`
+  - `ebook-convert`
+  - `ocrmypdf`
+  - Python OpenCV support
+- `rar` is installed automatically when the base distro exposes a valid package candidate. On the validated local arm64 Docker build it is unavailable, so PDF-to-CBR remains architecture/package-repo dependent.
 
 ## How to run the customized version
 
@@ -163,6 +193,45 @@ task backend:dev:proprietary PORT=8080 SECURITY_ENABLELOGIN=true
 cd "/Users/lakshaychawla/Downloads/NAS/CODES/Personal Projects/pdf/Stirling-PDF"
 PATH="/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:$PATH" \
 task frontend:dev:proprietary PORT=5173 BACKEND_URL=http://localhost:8080
+```
+
+### Run the production-style Railway preview locally
+
+```bash
+cd "/Users/lakshaychawla/Downloads/NAS/CODES/Personal Projects/pdf/Stirling-PDF"
+docker build --progress=plain -t stirling-pdf-railway-test -f docker/embedded/Dockerfile .
+docker run --rm --name stirling-pdf-railway-preview \
+  -p 8090:8090 \
+  -e PORT=8090 \
+  -e SECURITY_ENABLELOGIN=true \
+  -e SECURITY_INITIALLOGIN_USERNAME=admin \
+  -e SECURITY_INITIALLOGIN_PASSWORD=admin123 \
+  -e SYSTEM_BACKENDURL=http://localhost:8090 \
+  -e SYSTEM_FRONTENDURL=http://localhost:8090 \
+  stirling-pdf-railway-test
+```
+
+Preview URL:
+
+```text
+http://localhost:8090/login
+```
+
+Preview credentials:
+
+```text
+username: admin
+password: admin123
+```
+
+### Deploy to Railway
+
+```text
+1. Create a Railway service from this repo root.
+2. Railway will pick up `railway.toml` and build `docker/embedded/Dockerfile`.
+3. Add a persistent volume at minimum for `/configs`.
+4. Set `SYSTEM_BACKENDURL` and `SYSTEM_FRONTENDURL` to your Railway/custom-domain URL.
+5. Import or copy the variables from `.env.example`, then replace the default admin password.
 ```
 
 ### Optional verification commands

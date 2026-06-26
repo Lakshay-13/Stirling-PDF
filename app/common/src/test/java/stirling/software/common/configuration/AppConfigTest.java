@@ -88,6 +88,13 @@ class AppConfigTest {
         }
 
         @Test
+        @DisplayName("backendUrl falls back to Railway public domain when available")
+        void backendUrlRailwayFallback() {
+            env.setProperty("RAILWAY_PUBLIC_DOMAIN", "nextgen-pdf.up.railway.app");
+            assertThat(appConfig.getBackendUrl()).isEqualTo("https://nextgen-pdf.up.railway.app");
+        }
+
+        @Test
         @DisplayName("backendUrl returns configured value when present")
         void backendUrlConfigured() {
             applicationProperties.getSystem().setBackendUrl("https://api.example.com");
