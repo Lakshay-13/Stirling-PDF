@@ -354,12 +354,23 @@ public class SecurityConfiguration {
                                             req -> {
                                                 String uri = req.getRequestURI();
                                                 String contextPath = req.getContextPath();
+                                                boolean isFrontendBootstrapRequest =
+                                                        ("GET".equalsIgnoreCase(req.getMethod())
+                                                                        || "HEAD"
+                                                                                .equalsIgnoreCase(
+                                                                                        req
+                                                                                                .getMethod()))
+                                                                && RequestUriUtils.isFrontendRoute(
+                                                                        contextPath, uri);
                                                 // Check if it's a public auth endpoint or static
-                                                // resource
+                                                // resource. Frontend routes must also pass through
+                                                // so the SPA can boot and redirect "/" to
+                                                // "/login" when auth is required.
                                                 return RequestUriUtils.isStaticResource(
                                                                 contextPath, uri)
                                                         || RequestUriUtils.isPublicAuthEndpoint(
-                                                                uri, contextPath);
+                                                                uri, contextPath)
+                                                        || isFrontendBootstrapRequest;
                                             })
                                     .permitAll()
                                     .anyRequest()

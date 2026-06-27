@@ -94,6 +94,7 @@ class RequestUriUtilsTest {
 
     @Test
     void testIsFrontendRoute_extensionlessPath() {
+        assertTrue(RequestUriUtils.isFrontendRoute("", "/"));
         assertTrue(RequestUriUtils.isFrontendRoute("", "/merge"));
         assertTrue(RequestUriUtils.isFrontendRoute("", "/split-pdf"));
     }
