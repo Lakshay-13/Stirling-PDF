@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDocumentMeta } from "@app/hooks/useDocumentMeta";
@@ -6,16 +6,6 @@ import { useAuth } from "@app/auth/UseSession";
 import AuthLayout from "@app/routes/authShared/AuthLayout";
 import "@shared/auth/ui/auth.css";
 import { BASE_PATH, withBasePath } from "@app/constants/app";
-
-// Import signup components
-import ErrorMessage from "@shared/auth/ui/ErrorMessage";
-import DividerWithText from "@app/components/shared/DividerWithText";
-import SignupForm from "@app/routes/signup/SignupForm";
-import {
-  useSignupFormValidation,
-  SignupFieldErrors,
-} from "@app/routes/signup/SignupFormValidation";
-import { useAuthService } from "@app/routes/signup/AuthService";
 import loginHeader from "@shared/assets/login/LoginLightModeHeader.svg";
 import { DEFAULT_APP_NAME, formatPageTitle } from "@app/constants/branding";
 
@@ -23,31 +13,22 @@ export default function Signup() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { session, loading } = useAuth();
-  const [isSigningUp, setIsSigningUp] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<SignupFieldErrors>({});
 
-  // Redirect immediately if user has valid session (JWT already validated by AuthProvider)
   useEffect(() => {
     if (!loading && session) {
-      console.debug("[Signup] User already authenticated, redirecting to home");
       navigate("/", { replace: true });
     }
   }, [session, loading, navigate]);
 
   const baseUrl = window.location.origin + BASE_PATH;
 
-  // Set document meta
   useDocumentMeta({
-    title: formatPageTitle(t("signup.title", "Create an account")),
+    title: formatPageTitle(t("signup.inviteOnlyTitle", "Invite required")),
     description: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
     ),
-    ogTitle: formatPageTitle(t("signup.title", "Create an account")),
+    ogTitle: formatPageTitle(t("signup.inviteOnlyTitle", "Invite required")),
     ogDescription: t(
       "app.description",
       "The Free Adobe Acrobat alternative (10M+ Downloads)",
@@ -55,41 +36,6 @@ export default function Signup() {
     ogImage: `${baseUrl}/og_images/home.png`,
     ogUrl: `${window.location.origin}${window.location.pathname}`,
   });
-
-  const { validateSignupForm } = useSignupFormValidation();
-  const { signUp } = useAuthService();
-
-  const handleSignUp = async () => {
-    const validation = validateSignupForm(email, password, confirmPassword);
-    if (!validation.isValid) {
-      setError(validation.error);
-      setFieldErrors(validation.fieldErrors || {});
-      return;
-    }
-
-    try {
-      setIsSigningUp(true);
-      setError(null);
-      setFieldErrors({});
-
-      const result = await signUp(email, password, "");
-
-      if (result.user) {
-        // Show success message and redirect to login
-        setError(null);
-        setTimeout(() => navigate("/login"), 2000);
-      }
-    } catch (err) {
-      console.error("[Signup] Unexpected error:", err);
-      setError(
-        err instanceof Error
-          ? err.message
-          : t("signup.unexpectedError", { message: "Unknown error" }),
-      );
-    } finally {
-      setIsSigningUp(false);
-    }
-  };
 
   return (
     <AuthLayout>
@@ -106,39 +52,49 @@ export default function Signup() {
         />
       </div>
 
-      <ErrorMessage error={error} />
-
-      {/* Signup form - shown immediately */}
-      <SignupForm
-        email={email}
-        password={password}
-        confirmPassword={confirmPassword}
-        setEmail={setEmail}
-        setPassword={setPassword}
-        setConfirmPassword={setConfirmPassword}
-        onSubmit={handleSignUp}
-        isSubmitting={isSigningUp}
-        fieldErrors={fieldErrors}
-        showName={false}
-        showTerms={false}
-      />
-
-      <DividerWithText
-        text={t("signup.or", "or")}
-        respondsToDarkMode={false}
-        opacity={0.4}
-      />
-
-      {/* Bottom row - centered */}
-      <div style={{ textAlign: "center", margin: "0.5rem 0 0.25rem" }}>
-        <button
-          type="button"
-          onClick={() => navigate("/login")}
-          className="auth-link-black"
+      <div
+        className="auth-section"
+        style={{
+          padding: "1.5rem",
+          marginTop: "1rem",
+          borderRadius: "0.75rem",
+          backgroundColor: "rgba(124, 93, 255, 0.08)",
+          border: "1px solid rgba(124, 93, 255, 0.22)",
+          textAlign: "center",
+        }}
+      >
+        <h2
+          style={{
+            margin: "0 0 0.75rem 0",
+            color: "var(--text-primary)",
+            fontSize: "1.25rem",
+            fontWeight: 700,
+          }}
         >
-          {t("login.logIn", "Log In")}
-        </button>
+          {t("signup.inviteOnlyTitle", "Invite required")}
+        </h2>
+        <p
+          style={{
+            margin: 0,
+            color: "var(--text-secondary)",
+            lineHeight: 1.6,
+          }}
+        >
+          {t(
+            "signup.inviteOnlyBody",
+            "Public signup is disabled for this workspace. Ask an administrator to create your account or send you an invite link.",
+          )}
+        </p>
       </div>
+
+      <button
+        type="button"
+        onClick={() => navigate("/login")}
+        className="auth-cta-button px-4 py-[0.75rem] rounded-[0.625rem] text-base font-semibold mt-5 border-0 cursor-pointer"
+        style={{ width: "100%" }}
+      >
+        {t("login.logIn", "Log In")}
+      </button>
     </AuthLayout>
   );
 }

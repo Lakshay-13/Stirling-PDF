@@ -74,68 +74,16 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody UsernameAndPass usernameAndPass)
             throws SQLException, UnsupportedProviderException {
-        String username = usernameAndPass.getUsername();
-        String password = usernameAndPass.getPassword();
-        try {
-            log.debug("Registration attempt for user: {}", username);
-
-            if (userService.usernameExistsIgnoreCase(username)) {
-                log.warn("Registration failed: username already exists: {}", username);
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(Map.of("error", "User already exists"));
-            }
-
-            if (!userService.isUsernameValid(username)) {
-                log.warn("Registration failed: invalid username format: {}", username);
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(Map.of("error", "Invalid username format"));
-            }
-
-            if (password == null || password.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(Map.of("error", "Password is required"));
-            }
-
-            if (licenseSettingsService.wouldExceedLimit(1)) {
-                long availableSlots = licenseSettingsService.getAvailableUserSlots();
-                int maxAllowed = licenseSettingsService.calculateMaxAllowedUsers();
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(
-                                Map.of(
-                                        "error",
-                                        "Maximum number of users reached. Allowed: "
-                                                + maxAllowed
-                                                + ", Available slots: "
-                                                + availableSlots));
-            }
-            Team team = teamRepository.findByName(TeamService.DEFAULT_TEAM_NAME).orElse(null);
-            SaveUserRequest.Builder builder =
-                    SaveUserRequest.builder()
-                            .username(username)
-                            .password(password)
-                            .team(team)
-                            .enabled(false);
-            User user = userService.saveUserCore(builder.build());
-
-            log.info("User registered successfully: {}", username);
-
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(
-                            Map.of(
-                                    "user",
-                                    buildUserResponse(user),
-                                    "message",
-                                    "Account created successfully. Please log in."));
-
-        } catch (IllegalArgumentException e) {
-            log.error("Registration validation error: {}", e.getMessage());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body(Map.of("error", e.getMessage()));
-        } catch (Exception e) {
-            log.error("Registration error for user: {}", username, e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Registration failed: " + e.getMessage()));
-        }
+        String username = usernameAndPass != null ? usernameAndPass.getUsername() : null;
+        log.warn(
+                "Blocked self-service registration attempt for user: {}",
+                username == null ? "<unknown>" : username);
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(
+                        Map.of(
+                                "error",
+                                "Self-service signup is disabled. Ask your workspace administrator"
+                                        + " for an invite."));
     }
 
     /**

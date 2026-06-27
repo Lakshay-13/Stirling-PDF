@@ -52,6 +52,12 @@
 - Extended the production Docker runtime so it installs `rar` when the package is available on the target architecture and otherwise continues safely.
 - Added a root `.env.example` with production-oriented variables for Railway/custom-domain setup.
 - Added a Railway-aware backend URL fallback so server-generated URLs use `RAILWAY_PUBLIC_DOMAIN` when `system.backendUrl` is not explicitly configured.
+- Disabled self-service signup in the proprietary auth flow and backend registration endpoint so user creation is invite/admin-only.
+- Changed the default SSO posture to invite-only by disabling OAuth2/SAML auto-user creation and enabling registration blocking in the default settings template.
+- Prepared Railway env defaults for:
+  - `lakshaychawla13@gmail.com` as the initial admin username
+  - `pdf.nextgenaischool.in` as the public app URL
+  - persistent local document storage mounted at `/storage`
 
 ## Files modified
 
@@ -121,6 +127,10 @@
   - `docker/backend/Dockerfile`
   - `app/common/src/main/java/stirling/software/common/configuration/AppConfig.java`
   - `app/common/src/test/java/stirling/software/common/configuration/AppConfigTest.java`
+- Auth lockdown:
+  - `app/proprietary/src/main/java/stirling/software/proprietary/security/controller/api/UserController.java`
+  - `app/proprietary/src/test/java/stirling/software/proprietary/security/controller/api/UserControllerTest.java`
+  - `frontend/editor/src/proprietary/routes/Signup.tsx`
 
 ## Verification completed
 
@@ -137,12 +147,14 @@
   - login page
   - signed-in home shell
 - `./gradlew :common:test --tests stirling.software.common.configuration.AppConfigTest` passed.
+- `./gradlew :proprietary:test --tests stirling.software.proprietary.security.controller.api.UserControllerTest` passed.
 - Production Docker image build passed:
   - `docker build --progress=plain -t stirling-pdf-railway-test -f docker/embedded/Dockerfile .`
 - Production container boot passed with Railway-style port injection:
   - container started with `PORT=8090`
   - health endpoint returned `{"version":"2.13.2","status":"UP"}`
   - app startup log confirmed `Stirling-PDF running on port: 8090`
+  - initial admin seed confirmed as `lakshaychawla13@gmail.com`
 
 ## Notes from the validated environments
 
@@ -204,10 +216,17 @@ docker run --rm --name stirling-pdf-railway-preview \
   -p 8090:8090 \
   -e PORT=8090 \
   -e SECURITY_ENABLELOGIN=true \
-  -e SECURITY_INITIALLOGIN_USERNAME=admin \
-  -e SECURITY_INITIALLOGIN_PASSWORD=admin123 \
+  -e SECURITY_INITIALLOGIN_USERNAME=lakshaychawla13@gmail.com \
+  -e SECURITY_INITIALLOGIN_PASSWORD='<set-admin-password>' \
+  -e SECURITY_OAUTH2_AUTOCREATEUSER=false \
+  -e SECURITY_OAUTH2_BLOCKREGISTRATION=true \
+  -e SECURITY_SAML2_AUTOCREATEUSER=false \
+  -e SECURITY_SAML2_BLOCKREGISTRATION=true \
   -e SYSTEM_BACKENDURL=http://localhost:8090 \
   -e SYSTEM_FRONTENDURL=http://localhost:8090 \
+  -e STORAGE_ENABLED=true \
+  -e STORAGE_PROVIDER=local \
+  -e STORAGE_LOCAL_BASEPATH=/storage \
   stirling-pdf-railway-test
 ```
 
@@ -220,8 +239,8 @@ http://localhost:8090/login
 Preview credentials:
 
 ```text
-username: admin
-password: admin123
+username: lakshaychawla13@gmail.com
+password: use the SECURITY_INITIALLOGIN_PASSWORD value you provide at startup
 ```
 
 ### Deploy to Railway
@@ -229,9 +248,12 @@ password: admin123
 ```text
 1. Create a Railway service from this repo root.
 2. Railway will pick up `railway.toml` and build `docker/embedded/Dockerfile`.
-3. Add a persistent volume at minimum for `/configs`.
-4. Set `SYSTEM_BACKENDURL` and `SYSTEM_FRONTENDURL` to your Railway/custom-domain URL.
-5. Import or copy the variables from `.env.example`, then replace the default admin password.
+3. Add persistent volumes for both `/configs` and `/storage`.
+4. Set `SECURITY_INITIALLOGIN_USERNAME=lakshaychawla13@gmail.com`.
+5. Set `SECURITY_INITIALLOGIN_PASSWORD` in Railway directly; do not commit the real password to git.
+6. Set `SECURITY_OAUTH2_AUTOCREATEUSER=false`, `SECURITY_OAUTH2_BLOCKREGISTRATION=true`, `SECURITY_SAML2_AUTOCREATEUSER=false`, and `SECURITY_SAML2_BLOCKREGISTRATION=true`.
+7. Set `STORAGE_ENABLED=true`, `STORAGE_PROVIDER=local`, and `STORAGE_LOCAL_BASEPATH=/storage`.
+8. Set `SYSTEM_BACKENDURL` and `SYSTEM_FRONTENDURL` to `https://pdf.nextgenaischool.in`.
 ```
 
 ### Optional verification commands

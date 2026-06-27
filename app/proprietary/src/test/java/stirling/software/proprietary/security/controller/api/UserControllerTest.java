@@ -77,47 +77,22 @@ class UserControllerTest {
     }
 
     @Test
-    void registerRejectsExistingUser() throws Exception {
+    void registerIsDisabledForPublicSignups() throws Exception {
         UsernameAndPass payload = new UsernameAndPass();
         payload.setUsername("existing@example.com");
         payload.setPassword("pw");
-        when(userService.usernameExistsIgnoreCase("existing@example.com")).thenReturn(true);
 
         mockMvc.perform(
                         post("/api/v1/user/register")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(payload)))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("User already exists"));
+                .andExpect(status().isForbidden())
+                .andExpect(
+                        jsonPath("$.error")
+                                .value(
+                                        "Self-service signup is disabled. Ask your workspace administrator for an invite."));
 
         verify(userService, never()).saveUserCore(any());
-    }
-
-    @Test
-    void registerCreatesUserWhenValid() throws Exception {
-        UsernameAndPass payload = new UsernameAndPass();
-        payload.setUsername("new@example.com");
-        payload.setPassword("pw");
-        Team defaultTeam = new Team();
-        defaultTeam.setName(TeamService.DEFAULT_TEAM_NAME);
-
-        when(userService.usernameExistsIgnoreCase("new@example.com")).thenReturn(false);
-        when(userService.isUsernameValid("new@example.com")).thenReturn(true);
-        when(licenseSettingsService.wouldExceedLimit(1)).thenReturn(false);
-        when(teamRepository.findByName(TeamService.DEFAULT_TEAM_NAME))
-                .thenReturn(Optional.of(defaultTeam));
-
-        User savedUser = new User();
-        savedUser.setUsername("new@example.com");
-        savedUser.setEnabled(false);
-        when(userService.saveUserCore(any())).thenReturn(savedUser);
-
-        mockMvc.perform(
-                        post("/api/v1/user/register")
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content(objectMapper.writeValueAsString(payload)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.user.username").value("new@example.com"));
     }
 
     @Test
