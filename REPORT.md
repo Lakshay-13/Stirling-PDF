@@ -57,7 +57,11 @@
 - Prepared Railway env defaults for:
   - `lakshaychawla13@gmail.com` as the initial admin username
   - `pdf.nextgenaischool.in` as the public app URL
-  - persistent local document storage mounted at `/storage`
+  - persistent local document storage rooted at `/configs/storage`
+- Configured the live Railway service to:
+  - deploy from `Lakshay-13/Stirling-PDF` on branch `feat/nextgen-branding`
+  - persist app data on a Railway volume mounted at `/configs`
+  - expose the generated Railway URL and the custom domain `pdf.nextgenaischool.in`
 
 ## Files modified
 
@@ -155,6 +159,18 @@
   - health endpoint returned `{"version":"2.13.2","status":"UP"}`
   - app startup log confirmed `Stirling-PDF running on port: 8090`
   - initial admin seed confirmed as `lakshaychawla13@gmail.com`
+- Railway production deployment passed:
+  - service: `pdf-nextgenaischool-in`
+  - preview URL: `https://pdf-nextgenaischool-in-production.up.railway.app`
+  - health endpoint returned `{"version":"2.13.2","status":"UP"}`
+  - live startup logs confirmed:
+    - `Admin user created: lakshaychawla13@gmail.com`
+    - `Started SPDFApplication`
+    - `Stirling-PDF running on port: 8080`
+  - Railway custom domain created: `pdf.nextgenaischool.in`
+  - DNS still must be added at the registrar/DNS host:
+    - `CNAME  pdf  -> x4qndgd0.up.railway.app`
+    - `TXT    _railway-verify.pdf  -> railway-verify=695f50fb121d90dc870938216f358f8beb1e2ebffef90b87d594027eba36186c`
 
 ## Notes from the validated environments
 
@@ -214,6 +230,7 @@ cd "/Users/lakshaychawla/Downloads/NAS/CODES/Personal Projects/pdf/Stirling-PDF"
 docker build --progress=plain -t stirling-pdf-railway-test -f docker/embedded/Dockerfile .
 docker run --rm --name stirling-pdf-railway-preview \
   -p 8090:8090 \
+  -v "$(pwd)/railway-preview-configs:/configs" \
   -e PORT=8090 \
   -e SECURITY_ENABLELOGIN=true \
   -e SECURITY_INITIALLOGIN_USERNAME=lakshaychawla13@gmail.com \
@@ -226,7 +243,7 @@ docker run --rm --name stirling-pdf-railway-preview \
   -e SYSTEM_FRONTENDURL=http://localhost:8090 \
   -e STORAGE_ENABLED=true \
   -e STORAGE_PROVIDER=local \
-  -e STORAGE_LOCAL_BASEPATH=/storage \
+  -e STORAGE_LOCAL_BASEPATH=/configs/storage \
   stirling-pdf-railway-test
 ```
 
@@ -248,12 +265,16 @@ password: use the SECURITY_INITIALLOGIN_PASSWORD value you provide at startup
 ```text
 1. Create a Railway service from this repo root.
 2. Railway will pick up `railway.toml` and build `docker/embedded/Dockerfile`.
-3. Add persistent volumes for both `/configs` and `/storage`.
+3. Add a persistent volume mounted at `/configs`.
 4. Set `SECURITY_INITIALLOGIN_USERNAME=lakshaychawla13@gmail.com`.
 5. Set `SECURITY_INITIALLOGIN_PASSWORD` in Railway directly; do not commit the real password to git.
 6. Set `SECURITY_OAUTH2_AUTOCREATEUSER=false`, `SECURITY_OAUTH2_BLOCKREGISTRATION=true`, `SECURITY_SAML2_AUTOCREATEUSER=false`, and `SECURITY_SAML2_BLOCKREGISTRATION=true`.
-7. Set `STORAGE_ENABLED=true`, `STORAGE_PROVIDER=local`, and `STORAGE_LOCAL_BASEPATH=/storage`.
+7. Set `STORAGE_ENABLED=true`, `STORAGE_PROVIDER=local`, and `STORAGE_LOCAL_BASEPATH=/configs/storage`.
 8. Set `SYSTEM_BACKENDURL` and `SYSTEM_FRONTENDURL` to `https://pdf.nextgenaischool.in`.
+9. Connect the service source to `Lakshay-13/Stirling-PDF` on branch `feat/nextgen-branding` for auto deploys on push.
+10. Add these DNS records before using the custom domain:
+    - `CNAME  pdf  -> x4qndgd0.up.railway.app`
+    - `TXT    _railway-verify.pdf  -> railway-verify=695f50fb121d90dc870938216f358f8beb1e2ebffef90b87d594027eba36186c`
 ```
 
 ### Optional verification commands
