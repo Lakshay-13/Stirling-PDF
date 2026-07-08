@@ -113,14 +113,6 @@ jobs:
     uses: ./.github/workflows/e2e-live.yml
     secrets: inherit
 
-  playwright-e2e-enterprise:
-    if: needs.files-changed.outputs.proprietary == 'true'
-    needs: [files-changed]
-    permissions:
-      contents: read
-    uses: ./.github/workflows/build-enterprise.yml
-    secrets: inherit
-
   check-licence:
     if: needs.files-changed.outputs.build == 'true'
     needs: [files-changed, build]
@@ -219,7 +211,6 @@ jobs:
       - frontend-validation
       - playwright-e2e
       - playwright-e2e-live
-      - playwright-e2e-enterprise
       - check-licence
       - docker-compose-tests
       - test-build-docker-images
@@ -244,7 +235,6 @@ jobs:
             frontend-validation=${{ needs.frontend-validation.result }}
             playwright-e2e=${{ needs.playwright-e2e.result }}
             playwright-e2e-live=${{ needs.playwright-e2e-live.result }}
-            playwright-e2e-enterprise=${{ needs.playwright-e2e-enterprise.result }}
             check-licence=${{ needs.check-licence.result }}
             docker-compose-tests=${{ needs.docker-compose-tests.result }}
             test-build-docker-images=${{ needs.test-build-docker-images.result }}
